@@ -90,6 +90,9 @@
     .modal-actions { display: flex; justify-content: center; gap: 10px; }
     .secondary, .close { padding: 11px 16px; color: #986973; border: 1px solid #efd9d9; border-radius: 13px; background: white; cursor: pointer; font-size: 13px; font-weight: 700; }
     .close { color: white; border-color: transparent; background: #dc8793; }
+    .music-toggle { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 8; padding: 12px 16px; color: #79565e; border: 1px solid #fff; border-radius: 99px; background: rgba(255,253,249,.94); box-shadow: 0 9px 26px #54313b20; cursor: pointer; font-size: 12px; font-weight: 750; backdrop-filter: blur(10px); transition: transform .2s, box-shadow .2s; }
+    .music-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 30px #54313b2a; }
+    .music-toggle.playing { color: #a15c6b; }
     .confetti { position: fixed; top: -20px; z-index: 30; pointer-events: none; animation: fall 2.5s ease-in forwards; }
     @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
     @keyframes pulse { 0%,100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(4deg) scale(1.12); } }
@@ -153,6 +156,8 @@
   <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal"><div class="modal-icon" id="modal-icon">💗</div><h3 id="modal-title">给你一个抱抱</h3><p id="modal-text"></p><div class="modal-actions"><button class="secondary" id="again">再来一句</button><button class="close" id="close">收好啦</button></div></div>
   </div>
+  <audio id="bgm" src="./spring-comes-guitar.mp3" autoplay loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="播放背景音乐" aria-pressed="false">♫ 正在准备音乐…</button>
   <script>
     const messages = {
       hug: { icon: '🧸', title: '一个结结实实的抱抱', lines: [
@@ -259,11 +264,35 @@
       ] }
     };
     const modal = document.querySelector('#modal');
+    const bgm = document.querySelector('#bgm');
+    const musicToggle = document.querySelector('#musicToggle');
     const icon = document.querySelector('#modal-icon');
     const title = document.querySelector('#modal-title');
     const text = document.querySelector('#modal-text');
     let currentAction = 'hug';
     const lastLines = Object.create(null);
+    bgm.volume = 0.32;
+    function setMusicButton(playing) {
+      musicToggle.classList.toggle('playing', playing);
+      musicToggle.textContent = playing ? '♫ 暂停音乐' : '♫ 播放音乐';
+      musicToggle.setAttribute('aria-label', playing ? '暂停背景音乐' : '播放背景音乐');
+      musicToggle.setAttribute('aria-pressed', String(playing));
+    }
+    async function startMusic() {
+      try {
+        await bgm.play();
+        setMusicButton(true);
+      } catch {
+        setMusicButton(false);
+      }
+    }
+    bgm.addEventListener('play', () => setMusicButton(true));
+    bgm.addEventListener('pause', () => setMusicButton(false));
+    musicToggle.addEventListener('click', () => {
+      if (bgm.paused) startMusic();
+      else bgm.pause();
+    });
+    startMusic();
     function pickLine(action) {
       const lines = messages[action].lines;
       const available = lines.length > 1 ? lines.filter(line => line !== lastLines[action]) : lines;

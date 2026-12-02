@@ -4,19 +4,21 @@
 
 ## 本地预览
 
-双击 `index.html`，或把它拖进浏览器即可。修改后刷新页面就能看到变化。
+双击 `index.html`，或把它拖进浏览器即可。修改后刷新页面就能看到变化。背景曲目文件 `spring-comes-guitar.mp3` 需要和 `index.html` 放在同一目录。
 
 ## 发给别人体验
 
 最方便的方式是发布成一个 HTTPS 网址，再把网址发到微信里。GitHub Pages 可以免费托管这个静态网站：
 
 1. 在 GitHub 新建一个仓库，例如 `soft-hug`。
-2. 把本文件夹里的 `index.html` 和 `README.md` 上传到仓库根目录。
+2. 把本文件夹里的 `index.html`、`README.md` 和 `spring-comes-guitar.mp3` 上传到仓库根目录。
 3. 打开仓库的 **Settings → Pages**，在 **Build and deployment** 里选择 **Deploy from a branch**。
 4. 选择 `main` 分支和 `/(root)` 目录后保存，等页面显示发布完成。
 5. GitHub 会给出形如 `https://你的用户名.github.io/soft-hug/` 的网址，把它发给对方即可。
 
 也可以直接把 `index.html` 当文件发过去，但对方需要下载后用浏览器打开；网址在手机上更方便。公开的 GitHub Pages 仓库内容会对所有人可见，所以不要把私人照片、电话号码或只想对某个人保密的资料放进仓库。
+
+网站打开时会尝试自动播放背景音乐，并在右下角提供播放/暂停按钮。部分手机浏览器会拦截带声音的自动播放；遇到这种情况，访客点一下页面右下角的音乐按钮即可开始播放。
 
 ## 后续迭代
 
