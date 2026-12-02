@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff8f3" />
+  <meta name="description" content="一间随时为你亮着灯的小小开心补给站。" />
+  <title>给你的小小开心补给站</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #49343c;
+      --muted: #947c82;
+      --rose: #d87587;
+      --pink: #f5b8bd;
+      --cream: #fff8f3;
+      --card: rgba(255, 255, 255, .76);
+      --shadow: 0 18px 55px rgba(120, 71, 76, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: ui-rounded, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 11% 8%, rgba(255, 217, 201, .62), transparent 31rem),
+        radial-gradient(ellipse at 94% 22%, rgba(249, 205, 219, .55), transparent 28rem),
+        linear-gradient(155deg, #fffaf4 0%, #fff3f1 48%, #fff8f4 100%);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    .page { width: min(1100px, 100%); margin: auto; padding: 26px 28px 40px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #775961; font-size: 14px; font-weight: 750; letter-spacing: .04em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: #fff; box-shadow: 0 5px 16px #d89ca444; font-size: 18px; }
+    .top-note { color: var(--muted); font-size: 12px; }
+    .hero { display: grid; grid-template-columns: 1.08fr .92fr; min-height: 400px; overflow: hidden; border: 1px solid #fff; border-radius: 34px; background: rgba(255,255,255,.48); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+    .hero-copy { padding: 60px 20px 54px 62px; align-self: center; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; gap: 7px; align-items: center; margin: 0 0 19px; padding: 8px 13px; border-radius: 99px; background: #fff; color: #bc7280; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    h1 { margin: 0; font-family: "Songti SC", "Noto Serif SC", Georgia, serif; font-size: clamp(38px, 5vw, 58px); font-weight: 650; line-height: 1.26; letter-spacing: .02em; }
+    h1 em { color: #d97888; font-style: normal; }
+    .intro { max-width: 400px; margin: 18px 0 27px; color: #8c747a; font-size: 15px; line-height: 1.9; }
+    .primary { display: inline-flex; gap: 10px; align-items: center; padding: 14px 22px; color: white; border: 0; border-radius: 16px; background: linear-gradient(135deg, #e9949d, #d77488); box-shadow: 0 9px 20px #d8758745; cursor: pointer; font-size: 14px; font-weight: 750; transition: transform .2s, box-shadow .2s; }
+    .primary:hover { transform: translateY(-2px); box-shadow: 0 12px 23px #d8758755; }
+    .primary:active { transform: scale(.97); }
+    .art { display: grid; place-items: center; min-height: 360px; position: relative; }
+    .sun { position: absolute; width: 270px; height: 270px; border-radius: 50%; background: linear-gradient(145deg, #ffe9d9, #ffdce2); filter: blur(1px); opacity: .85; }
+    .orbit { position: absolute; width: 335px; height: 335px; border: 1px dashed #e6aeb25e; border-radius: 50%; transform: rotate(-20deg); }
+    .rabbit { position: relative; width: 180px; height: 250px; margin-top: 24px; animation: bob 4s ease-in-out infinite; }
+    .ear { position: absolute; top: 0; width: 35px; height: 111px; border-radius: 55% 55% 46% 46%; background: linear-gradient(130deg, #fffdfa, #f0ddd7); box-shadow: inset -4px -4px 0 #d8bdb42b; z-index: 1; transform-origin: 50% 90%; }
+    .ear:after { content: ""; position: absolute; inset: 13px 9px 14px; border-radius: 55% 55% 48% 48%; background: linear-gradient(#f3bdc3, #e99da9); opacity: .82; }
+    .ear.left { left: 48px; transform: rotate(-10deg); } .ear.right { right: 48px; transform: rotate(10deg); }
+    .head { position: absolute; top: 48px; left: 17px; z-index: 2; width: 146px; height: 132px; border-radius: 48% 48% 46% 46%; background: linear-gradient(140deg, #fffdfa, #f5e9e4); box-shadow: inset -7px -7px 0 #d8bdb421, 0 10px 20px #a66b6017; }
+    .body { position: absolute; bottom: 10px; left: 39px; z-index: 1; width: 102px; height: 104px; border-radius: 48% 48% 40% 40%; background: linear-gradient(145deg, #fffdfa, #f0e0da); box-shadow: inset -7px -7px 0 #d8bdb426, 0 13px 18px #a66b601a; }
+    .arm { position: absolute; top: 178px; z-index: 3; width: 43px; height: 22px; border-radius: 50%; background: linear-gradient(145deg, #fffdfa, #f1dfd9); box-shadow: 0 3px 6px #a66b6017; }
+    .arm.left { left: 35px; transform: rotate(31deg); } .arm.right { right: 35px; transform: rotate(-31deg); }
+    .foot { position: absolute; bottom: 3px; z-index: 0; width: 43px; height: 22px; border-radius: 50%; background: #f2e2dc; }
+    .foot.left { left: 25px; transform: rotate(-8deg); } .foot.right { right: 25px; transform: rotate(8deg); }
+    .face { position: absolute; inset: 0; }
+    .eye { position: absolute; top: 58px; width: 6px; height: 8px; border-radius: 50%; background: #513b3c; }
+    .eye.left { left: 47px; } .eye.right { right: 47px; }
+    .muzzle { position: absolute; top: 76px; left: 50%; width: 33px; height: 23px; border-radius: 50%; background: #f7d4d0; transform: translateX(-50%); }
+    .nose { position: absolute; top: 81px; left: 50%; width: 7px; height: 6px; border-radius: 50%; background: #b76e78; transform: translateX(-50%); }
+    .smile { position: absolute; top: 86px; left: 50%; width: 11px; height: 7px; border-bottom: 1.5px solid #795052; border-radius: 50%; transform: translateX(-50%); }
+    .cheek { position: absolute; top: 85px; width: 17px; height: 7px; border-radius: 50%; background: #f29da0a0; filter: blur(1px); }
+    .cheek.left { left: 27px; } .cheek.right { right: 27px; }
+    .heart { position: absolute; left: 50%; bottom: 40px; z-index: 2; font-size: 34px; transform: translateX(-50%) rotate(5deg); filter: drop-shadow(0 5px 7px #d8758730); animation: pulse 2s ease-in-out infinite; }
+    .spark { position: absolute; color: #d78e84; font-size: 23px; animation: twinkle 2.8s ease-in-out infinite; }
+    .spark.one { top: 67px; left: 14%; } .spark.two { right: 12%; top: 116px; font-size: 17px; animation-delay: .7s; } .spark.three { right: 17%; bottom: 59px; font-size: 14px; animation-delay: 1.2s; }
+    .hello { position: absolute; right: 3%; bottom: 22%; padding: 10px 15px; color: #93666a; border: 1px solid #fff; border-radius: 15px 15px 4px 15px; background: #fffdfb; box-shadow: 0 8px 20px #9b6e6420; font-size: 12px; transform: rotate(3deg); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin: 43px 3px 17px; }
+    .section-head h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: .03em; }
+    .section-head p { margin: 0; color: #a18a8d; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tile { min-height: 154px; padding: 20px 19px; text-align: left; border: 1px solid #fff; border-radius: 23px; background: var(--card); box-shadow: 0 9px 26px #9c69720d; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+    .tile:hover { transform: translateY(-4px); background: #fff; box-shadow: 0 14px 30px #9c69721c; }
+    .tile-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px; border-radius: 15px; background: #fff0ef; font-size: 21px; }
+    .tile:nth-child(2) .tile-icon { background: #fff3dd; } .tile:nth-child(3) .tile-icon { background: #f3edff; } .tile:nth-child(4) .tile-icon { background: #eaf7ef; }
+    .tile strong { display: block; margin-bottom: 5px; font-size: 14px; }
+    .tile span:last-child { color: #9a858a; font-size: 11px; }
+    .footer { display: flex; justify-content: center; gap: 7px; margin-top: 35px; color: #ad989a; font-size: 11px; }
+    .modal-backdrop { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: #4d333c66; backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: .25s; z-index: 10; }
+    .modal-backdrop.show { opacity: 1; visibility: visible; }
+    .modal { width: min(420px, 100%); padding: 31px 28px 25px; text-align: center; border: 1px solid #fff; border-radius: 27px; background: #fffaf6; box-shadow: 0 25px 80px #43222c35; transform: translateY(12px) scale(.98); transition: .25s; }
+    .show .modal { transform: translateY(0) scale(1); }
+    .modal-icon { font-size: 37px; }
+    .modal h3 { margin: 13px 0 8px; font-family: "Songti SC", "Noto Serif SC", Georgia, serif; font-size: 25px; }
+    .modal p { min-height: 52px; margin: 0 auto 22px; color: #8e767c; font-size: 14px; line-height: 1.85; }
+    .modal-actions { display: flex; justify-content: center; gap: 10px; }
+    .secondary, .close { padding: 11px 16px; color: #986973; border: 1px solid #efd9d9; border-radius: 13px; background: white; cursor: pointer; font-size: 13px; font-weight: 700; }
+    .close { color: white; border-color: transparent; background: #dc8793; }
+    .confetti { position: fixed; top: -20px; z-index: 30; pointer-events: none; animation: fall 2.5s ease-in forwards; }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+    @keyframes pulse { 0%,100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(4deg) scale(1.12); } }
+    @keyframes twinkle { 0%,100% { opacity: .55; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.12) rotate(18deg); } }
+    @keyframes fall { to { transform: translate(var(--drift), 105vh) rotate(540deg); opacity: .1; } }
+    @media (max-width: 760px) {
+      .page { padding: 18px 17px 28px; }
+      .topbar { margin-bottom: 19px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; border-radius: 27px; }
+      .hero-copy { padding: 32px 26px 0; }
+      h1 { font-size: clamp(37px, 10vw, 49px); }
+      .intro { margin: 13px 0 19px; font-size: 13px; }
+      .art { min-height: 260px; margin-top: -3px; }
+      .sun { width: 210px; height: 210px; }
+      .orbit { width: 255px; height: 255px; }
+      .rabbit { transform: scale(.82); margin-top: 17px; }
+      .rabbit { animation: bob 4s ease-in-out infinite; }
+      .hello { right: 8%; bottom: 18%; }
+      .spark.one { top: 36px; left: 15%; } .spark.two { right: 14%; top: 62px; }
+      .section-head { margin: 31px 3px 14px; }
+      .section-head p { max-width: 120px; text-align: right; line-height: 1.6; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+      .tile { min-height: 137px; padding: 16px; border-radius: 20px; }
+      .footer { margin-top: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">☁️</span><span>软乎乎补给站</span></div>
+      <div class="top-note">营业中 · 只对你温柔</div>
+    </header>
+
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow">✦ 今天也辛苦啦</p>
+        <h1 id="main-title">来这里，<br />把心情交给<em>软软的</em></h1>
+        <p class="intro">不开心可以，累了也可以。这里有一只小兔、一点点偏爱，还有专门留给你的好心情。</p>
+        <button class="primary" data-action="hug"><span>给我一个抱抱</span><span aria-hidden="true">♡</span></button>
+      </div>
+      <div class="art" aria-label="一只抱着爱心的小兔插画" role="img">
+        <div class="sun"></div><div class="orbit"></div>
+        <span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✦</span>
+        <div class="rabbit"><span class="ear left"></span><span class="ear right"></span><div class="head"><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="muzzle"></i><i class="nose"></i><i class="smile"></i><i class="cheek left"></i><i class="cheek right"></i></div></div><div class="body"></div><span class="arm left"></span><span class="arm right"></span><span class="foot left"></span><span class="foot right"></span><span class="heart">💗</span></div>
+        <div class="hello">小兔说：今天也喜欢你 ♡</div>
+      </div>
+    </section>
+
+    <div class="section-head"><h2>挑一份此刻的小温柔</h2><p>不必着急，慢慢来就好</p></div>
+    <section class="grid" aria-label="暖心互动">
+      <button class="tile" data-action="compliment"><span class="tile-icon">🌷</span><strong>收下一句夸夸</strong><span>把你的闪闪发光说给你听</span></button>
+      <button class="tile" data-action="fortune"><span class="tile-icon">🍀</span><strong>抽一张好运签</strong><span>看看今天藏着什么小惊喜</span></button>
+      <button class="tile" data-action="wish"><span class="tile-icon">💌</span><strong>拆开一封小情书</strong><span>有些喜欢，想认真告诉你</span></button>
+      <button class="tile" data-action="recycle"><span class="tile-icon">🫧</span><strong>把烦恼先放下</strong><span>给坏情绪一个轻轻的出口</span></button>
+    </section>
+    <footer class="footer"><span>愿你被好好珍惜</span><span>·</span><span>也记得好好珍惜自己</span><span>♡</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal"><div class="modal-icon" id="modal-icon">💗</div><h3 id="modal-title">给你一个抱抱</h3><p id="modal-text"></p><div class="modal-actions"><button class="secondary" id="again">再来一句</button><button class="close" id="close">收好啦</button></div></div>
+  </div>
+  <script>
+    const messages = {
+      hug: { icon: '🧸', title: '一个结结实实的抱抱', lines: [
+        '把今天的辛苦放一放，先被温柔地抱一会儿。',
+        '隔着屏幕也要抱紧你：你已经做得很好啦。',
+        '来，充电抱抱 +100，等你准备好了再慢慢出发。',
+        '给你一个软绵绵的拥抱，刚好把坏心情包起来。',
+        '今天如果有点难，那就先靠一靠，不用马上坚强。',
+        '抱抱不需要理由，你想要的时候就有。',
+        '愿这个小小的拥抱，替你挡住一点点疲惫。',
+        '把眉头松开一点点，我在这里陪你缓一缓。',
+        '辛苦啦，先把自己交给这个暖乎乎的抱抱。',
+        '送你一个长长的拥抱，直到心里重新软下来。',
+        '不管今天发生什么，你都可以暂停一下再继续。',
+        '靠近一点点，今天的温柔份额都留给你。',
+        '给认真生活的你一个抱抱，再附赠一颗小爱心。',
+        '累了就休息一会儿呀，世界不会因为你慢一点而责怪你。',
+        '希望这个拥抱能告诉你：你不用一个人扛着。',
+        '今天先不赶路啦，我们一起在温柔里待一小会儿。',
+        '把肩膀放松，呼吸慢一点，抱抱正在送达。',
+        '你值得被轻轻接住，也值得被好好珍惜。'
+      ] },
+      compliment: { icon: '🌷', title: '认真夸夸你', lines: [
+        '你有一种很珍贵的温柔，连自己可能都没发现。',
+        '你不是因为做得够多才值得被喜欢，你本来就值得。',
+        '你认真生活的样子，真的很可爱。',
+        '你的存在，就是某个人平凡日子里的小小幸运。',
+        '你已经走过了好多不容易的路，别忘了为自己骄傲。',
+        '你有自己的节奏，这份不慌不忙很迷人。',
+        '你笑起来的时候，好像周围的光都变软了一点。',
+        '你愿意认真感受生活，本身就是一种了不起的能力。',
+        '你身上有很多闪光点，只是你习惯了所以没留意。',
+        '你对别人细心的样子，让人觉得被放在心上。',
+        '你可以有小情绪，也依然是一个很棒的人。',
+        '你今天愿意继续往前走，就已经很值得夸奖了。',
+        '你有自己的可爱，不需要和任何人比较。',
+        '你认真做选择的样子，特别有力量。',
+        '你的善良很珍贵，也别忘了把一份留给自己。',
+        '你不必时时完美，真实的你就已经很讨人喜欢。',
+        '你让身边的日常多了一点柔软和好心情。',
+        '你很会努力，也请记得夸夸那个一直坚持的自己。',
+        '你拥有把平凡日子过出可爱细节的本领。',
+        '今天的你也很值得被喜欢，真的。'
+      ] },
+      fortune: { icon: '🍀', title: '今日好运签', lines: [
+        '签文：会有一件小事，让你忍不住开心一下。',
+        '签文：今天适合对自己好一点，甜品可以双倍。',
+        '签文：你惦记的好消息，正在路上慢慢靠近。',
+        '签文：今天的你自带可爱滤镜，记得抬头看看风景。',
+        '签文：好运正在拐弯，刚好会遇见认真生活的你。',
+        '签文：今天适合收下一句夸奖，再偷偷开心一会儿。',
+        '签文：晚些时候会有一阵舒服的风，记得感受它。',
+        '签文：给自己留一点空白，好运喜欢轻松的心情。',
+        '签文：今天的幸运色是奶油粉，幸运物是你自己。',
+        '签文：一杯喜欢的饮料，会让平凡时刻变得闪亮。',
+        '签文：烦人的小事会过去，你的好心情会慢慢回来。',
+        '签文：今天适合听一首喜欢的歌，顺便晃晃脑袋。',
+        '签文：你种下的努力，会在合适的时候开出小花。',
+        '签文：好事不一定很大，可能只是刚好遇见喜欢的点心。',
+        '签文：今天的你有一份隐藏幸运，记得对自己温柔。',
+        '签文：抬头看看天空吧，云朵正在给你比一个心。',
+        '签文：今天会有一个值得收藏的小瞬间。',
+        '签文：慢慢来也是进度，幸运正在陪你一起走。',
+        '签文：你的可爱今天超标，快乐正在排队靠近。',
+        '签文：允许自己开心，今天的好事就从这里开始。'
+      ] },
+      wish: { icon: '💌', title: '一封只给你的信', lines: [
+        '亲爱的你：希望你知道，不必表现得无所不能，也依然值得被喜欢。累了就休息，想说话时我愿意听。',
+        '亲爱的你：遇见你以后，平常的日子也多了一些值得期待的小事。愿今天的你被温柔环绕。',
+        '亲爱的你：愿你不用猜测自己是否重要，因为你的感受一直都值得被认真对待。',
+        '亲爱的你：如果今天过得不太顺利，也请别急着责怪自己。你已经很努力啦，给自己一点时间。',
+        '亲爱的你：我喜欢你认真说话、认真笑，也喜欢你安静做自己的样子。希望你也喜欢这样的自己。',
+        '亲爱的你：愿你身边有好吃的、好听的歌，还有一个可以安心做自己的地方。',
+        '亲爱的你：你不必为了让所有人满意而改变自己。你原本的样子，就有让人珍惜的理由。',
+        '亲爱的你：如果心里装了很多事，可以分一点给我听。我会认真听，不催你快点好起来。',
+        '亲爱的你：愿你被看见的不只有成绩和努力，还有那些细腻、善良又可爱的部分。',
+        '亲爱的你：今天没有完成所有事情也没关系，你不是一张待办清单，你是值得被爱的人。',
+        '亲爱的你：希望你偶尔也能像照顾朋友那样照顾自己，给自己耐心，给自己一点偏爱。',
+        '亲爱的你：每次想到你，我都会觉得生活里多了一份软软的期待。愿你今天也有好心情。',
+        '亲爱的你：不开心的时候不用假装没事，开心的时候也请尽情开心。我都愿意陪你分享。',
+        '亲爱的你：愿你有勇气拒绝不舒服的事，也有底气去追喜欢的生活。',
+        '亲爱的你：谢谢你做你自己。这个世界因为有你，才多了独一份的温柔和可爱。',
+        '亲爱的你：如果今天没人对你说辛苦了，那我替你补上：辛苦啦，真的做得很好。',
+        '亲爱的你：愿你每天都能找到一个小小理由，觉得今天也没有白过。'
+      ] },
+      recycle: { icon: '🫧', title: '烦恼回收小仪式', lines: [
+        '吸一口气，把肩膀放松。呼出来时想象烦恼变成泡泡，轻轻飘远一点点。',
+        '先不用解决所有事，喝口水、坐一会儿，就算照顾好自己的一步。',
+        '把脑袋里的事情暂时放进小盒子，等你有力气时再一件件打开。',
+        '试试慢慢吸气四拍、呼气六拍，让身体知道此刻可以稍微放松。',
+        '烦恼可以先排队，不用同时挤在心里；现在先照顾眼前的你。',
+        '如果觉得累，就让自己休息几分钟。暂停不是放弃，是在补充力气。',
+        '把眉头舒展开，喝一口喜欢的饮料，给心情一点缓冲的时间。',
+        '今天没做好的事先放一放，你值得拥有一个不被责备的休息时刻。',
+        '想象一朵云飘过，把紧紧抓住的烦心事带走一点点。',
+        '如果事情太多，就只挑一件最小的先做；剩下的可以等一等。',
+        '你不需要马上想通一切，先让自己舒服一点就很好。',
+        '找一个柔软的地方坐好，听听周围的声音，让思绪慢慢落地。',
+        '给自己一个深呼吸，也给自己一句：已经很努力了。',
+        '烦恼不会因为你休息几分钟就变得更糟，先把电量充回来吧。',
+        '把今天不顺心的部分写下来，再合上本子，留点空间给好事。',
+        '有些问题需要时间才有答案，今晚先把温柔留给自己。',
+        '想一件此刻还不错的小事，让它陪你把心情轻轻托住。'
+      ] }
+    };
+    const modal = document.querySelector('#modal');
+    const icon = document.querySelector('#modal-icon');
+    const title = document.querySelector('#modal-title');
+    const text = document.querySelector('#modal-text');
+    let currentAction = 'hug';
+    const lastLines = Object.create(null);
+    function pickLine(action) {
+      const lines = messages[action].lines;
+      const available = lines.length > 1 ? lines.filter(line => line !== lastLines[action]) : lines;
+      const line = available[Math.floor(Math.random() * available.length)];
+      lastLines[action] = line;
+      return line;
+    }
+    function open(action) {
+      currentAction = action;
+      icon.textContent = messages[action].icon;
+      title.textContent = messages[action].title;
+      text.textContent = pickLine(action);
+      document.querySelector('#again').hidden = false;
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      document.querySelector('#close').focus();
+      if (action === 'hug') confetti();
+    }
+    function close() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    function confetti() {
+      const colors = ['#eea0a5', '#f5c66f', '#c4a3db', '#a9d7b3', '#f2c6b2'];
+      for (let i = 0; i < 22; i++) {
+        const bit = document.createElement('span');
+        bit.className = 'confetti';
+        bit.textContent = Math.random() > .5 ? '♥' : '✦';
+        bit.style.left = `${Math.random() * 100}vw`;
+        bit.style.color = colors[Math.floor(Math.random() * colors.length)];
+        bit.style.fontSize = `${10 + Math.random() * 13}px`;
+        bit.style.setProperty('--drift', `${-70 + Math.random() * 140}px`);
+        bit.style.animationDelay = `${Math.random() * .65}s`;
+        document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 3300);
+      }
+    }
+    document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => open(button.dataset.action)));
+    document.querySelector('#again').addEventListener('click', () => { text.textContent = pickLine(currentAction); if (currentAction === 'hug') confetti(); });
+    document.querySelector('#close').addEventListener('click', close);
+    modal.addEventListener('click', event => { if (event.target === modal) close(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('show')) close(); });
+  </script>
+</body>
+</html>
