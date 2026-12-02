@@ -93,6 +93,10 @@
     .music-toggle { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 8; padding: 12px 16px; color: #79565e; border: 1px solid #fff; border-radius: 99px; background: rgba(255,253,249,.94); box-shadow: 0 9px 26px #54313b20; cursor: pointer; font-size: 12px; font-weight: 750; backdrop-filter: blur(10px); transition: transform .2s, box-shadow .2s; }
     .music-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 30px #54313b2a; }
     .music-toggle.playing { color: #a15c6b; }
+    .scroll-hint { position: fixed; top: 50%; right: max(17px, env(safe-area-inset-right)); z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 8px 11px; color: #b39195; border: 1px solid #fff9; border-radius: 99px; background: #fffaf6b8; box-shadow: 0 8px 22px #8e626610; font-size: 10px; letter-spacing: .08em; text-decoration: none; transform: translateY(-50%); backdrop-filter: blur(8px); transition: color .2s, background .2s, box-shadow .2s; }
+    .scroll-hint:hover { color: #a66b76; background: #fffdfa; box-shadow: 0 10px 25px #8e62661c; }
+    .scroll-hint .arrow { color: #d48b94; font-size: 16px; line-height: .8; animation: scroll-bounce 1.8s ease-in-out infinite; }
+    @keyframes scroll-bounce { 0%, 100% { transform: translateY(0); opacity: .65; } 50% { transform: translateY(4px); opacity: 1; } }
     .confetti { position: fixed; top: -20px; z-index: 30; pointer-events: none; animation: fall 2.5s ease-in forwards; }
     @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
     @keyframes pulse { 0%,100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(4deg) scale(1.12); } }
@@ -117,6 +121,10 @@
       .grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
       .tile { min-height: 137px; padding: 16px; border-radius: 20px; }
       .footer { margin-top: 27px; }
+      .scroll-hint { top: 51%; right: max(9px, env(safe-area-inset-right)); bottom: auto; left: auto; flex-direction: column; gap: 5px; padding: 7px 5px; border-color: transparent; background: transparent; box-shadow: none; transform: translateY(-50%); }
+      .scroll-hint:hover { background: transparent; box-shadow: none; }
+      .scroll-hint .arrow { position: relative; display: block; width: 1px; height: 58px; color: transparent; background: linear-gradient(to bottom, #e4c9ca, #d48b94); font-size: 0; opacity: .7; }
+      .scroll-hint .arrow::after { content: '⌄'; position: absolute; left: 50%; bottom: -8px; color: #d48b94; font-size: 17px; line-height: 1; transform: translateX(-50%); }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
@@ -144,7 +152,7 @@
     </section>
 
     <div class="section-head"><h2>挑一份此刻的小温柔</h2><p>不必着急，慢慢来就好</p></div>
-    <section class="grid" aria-label="暖心互动">
+    <section class="grid" id="soft-grid" aria-label="暖心互动">
       <button class="tile" data-action="compliment"><span class="tile-icon">🌷</span><strong>收下一句夸夸</strong><span>把你的闪闪发光说给你听</span></button>
       <button class="tile" data-action="fortune"><span class="tile-icon">🍀</span><strong>抽一张好运签</strong><span>看看今天藏着什么小惊喜</span></button>
       <button class="tile" data-action="wish"><span class="tile-icon">💌</span><strong>拆开一张小纸条</strong><span>路过这里，想起给你留句话</span></button>
@@ -158,6 +166,7 @@
   </div>
   <audio id="bgm" src="./spring-comes-guitar.mp3" autoplay loop preload="auto"></audio>
   <button class="music-toggle" id="musicToggle" type="button" aria-label="播放背景音乐" aria-pressed="false">♫ 正在准备音乐…</button>
+  <a class="scroll-hint" href="#soft-grid" aria-label="向下滑到暖心互动"><span>向下滑</span><span class="arrow" aria-hidden="true">↓</span></a>
   <script>
     const messages = {
       hug: { icon: '🧸', title: '一个结结实实的抱抱', lines: [
