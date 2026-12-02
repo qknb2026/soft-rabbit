@@ -97,6 +97,10 @@
     .music-toggle { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 8; padding: 12px 16px; color: #79565e; border: 1px solid #fff; border-radius: 99px; background: rgba(255,253,249,.94); box-shadow: 0 9px 26px #54313b20; cursor: pointer; font-size: 12px; font-weight: 750; backdrop-filter: blur(10px); transition: transform .2s, box-shadow .2s; }
     .music-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 30px #54313b2a; }
     .music-toggle.playing { color: #a15c6b; }
+    .music-prompt { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(76px, calc(env(safe-area-inset-bottom) + 76px)); z-index: 9; padding: 12px 16px; color: #87515d; border: 1px solid #f3d5d7; border-radius: 17px 17px 5px 17px; background: #fffdfb; box-shadow: 0 10px 28px #8e4f5c2a; font-size: 14px; font-weight: 800; letter-spacing: .02em; animation: prompt-arrive .55s cubic-bezier(.2,.8,.2,1) both, prompt-glow 2.3s ease-in-out 1s infinite; transition: opacity .25s, transform .25s; }
+    .music-prompt::after { content: ""; position: absolute; right: 25px; bottom: -9px; width: 15px; height: 15px; border-right: 1px solid #f3d5d7; border-bottom: 1px solid #f3d5d7; background: #fffdfb; transform: rotate(45deg); }
+    .music-prompt .prompt-arrow { position: absolute; right: 24px; bottom: -31px; z-index: 1; color: #d87587; font-size: 17px; line-height: 1; animation: prompt-point 1s ease-in-out infinite; }
+    .music-prompt.dismissed { animation: none; opacity: 0; transform: translateY(7px) scale(.97); pointer-events: none; }
     .scroll-hint { position: fixed; top: 50%; right: max(17px, env(safe-area-inset-right)); z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 8px 11px; color: #b39195; border: 1px solid #fff9; border-radius: 99px; background: #fffaf6b8; box-shadow: 0 8px 22px #8e626610; font-size: 10px; letter-spacing: .08em; text-decoration: none; transform: translateY(-50%); backdrop-filter: blur(8px); transition: color .2s, background .2s, box-shadow .2s; }
     .scroll-hint:hover { color: #a66b76; background: #fffdfa; box-shadow: 0 10px 25px #8e62661c; }
     .scroll-hint .arrow { color: #d48b94; font-size: 16px; line-height: .8; animation: scroll-bounce 1.8s ease-in-out infinite; }
@@ -115,6 +119,9 @@
     @keyframes star-burst { 0% { opacity: 0; transform: translate(0, 0) scale(.25) rotate(0); } 22% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(100deg); } }
     @keyframes note-drift { 0% { opacity: 0; transform: translate(0, 10px) rotate(-18deg) scale(.7); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -88px) rotate(var(--turn)) scale(1); } }
     @keyframes bubble-rise { 0% { opacity: 0; transform: translate(0, 12px) scale(.4); } 18% { opacity: .8; } 100% { opacity: 0; transform: translate(var(--dx), -120px) scale(1.3); } }
+    @keyframes prompt-arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes prompt-glow { 0%, 100% { box-shadow: 0 10px 28px #8e4f5c2a; } 50% { box-shadow: 0 11px 30px #d875874a, 0 0 0 4px #f5cbd344; } }
+    @keyframes prompt-point { 0%, 100% { transform: translateY(0); opacity: .7; } 50% { transform: translateY(5px); opacity: 1; } }
     @keyframes icon-bloom { 0% { transform: scale(.65) rotate(-12deg); } 65% { transform: scale(1.18) rotate(7deg); } 100% { transform: scale(1) rotate(0); } }
     @keyframes icon-lucky { 0% { transform: translateY(8px) rotate(-18deg) scale(.7); } 55% { transform: translateY(-5px) rotate(12deg) scale(1.18); } 100% { transform: translateY(0) rotate(0) scale(1); } }
     @keyframes icon-note { 0% { transform: translateX(-14px) rotate(-16deg); opacity: .35; } 60% { transform: translateX(4px) rotate(5deg); opacity: 1; } 100% { transform: translateX(0) rotate(0); } }
@@ -181,8 +188,9 @@
   <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal"><div class="modal-icon" id="modal-icon">💗</div><h3 id="modal-title">给你一个抱抱</h3><p id="modal-text"></p><div class="modal-actions"><button class="secondary" id="again">再来一句</button><button class="close" id="close">收好啦</button></div></div>
   </div>
-  <audio id="bgm" src="./spring-comes-guitar.mp3" autoplay loop preload="auto"></audio>
-  <button class="music-toggle" id="musicToggle" type="button" aria-label="播放背景音乐" aria-pressed="false">♫ 正在准备音乐…</button>
+  <audio id="bgm" src="./spring-comes-guitar.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="开启背景音乐" aria-pressed="false">♫ 开启音乐</button>
+  <div class="music-prompt" id="musicPrompt" role="status" aria-live="polite">轻点一下，开启音乐<span class="prompt-arrow" aria-hidden="true">↓</span></div>
   <a class="scroll-hint" href="#soft-grid" aria-label="向下滑到暖心互动"><span>向下滑</span><span class="arrow" aria-hidden="true">↓</span></a>
   <script>
     const messages = {
@@ -292,6 +300,7 @@
     const modal = document.querySelector('#modal');
     const bgm = document.querySelector('#bgm');
     const musicToggle = document.querySelector('#musicToggle');
+    const musicPrompt = document.querySelector('#musicPrompt');
     const icon = document.querySelector('#modal-icon');
     const title = document.querySelector('#modal-title');
     const text = document.querySelector('#modal-text');
@@ -300,9 +309,13 @@
     bgm.volume = 0.32;
     function setMusicButton(playing) {
       musicToggle.classList.toggle('playing', playing);
-      musicToggle.textContent = playing ? '♫ 暂停音乐' : '♫ 播放音乐';
-      musicToggle.setAttribute('aria-label', playing ? '暂停背景音乐' : '播放背景音乐');
+      musicToggle.textContent = playing ? '♫ 暂停音乐' : '♫ 开启音乐';
+      musicToggle.setAttribute('aria-label', playing ? '暂停背景音乐' : '开启背景音乐');
       musicToggle.setAttribute('aria-pressed', String(playing));
+      if (playing) {
+        musicPrompt.classList.add('dismissed');
+        musicPrompt.setAttribute('aria-hidden', 'true');
+      }
     }
     async function startMusic() {
       try {
@@ -318,7 +331,6 @@
       if (bgm.paused) startMusic();
       else bgm.pause();
     });
-    startMusic();
     function pickLine(action) {
       const lines = messages[action].lines;
       const available = lines.length > 1 ? lines.filter(line => line !== lastLines[action]) : lines;
